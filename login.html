@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CodeTech Studio | Admin Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Admin Login</h2>
+
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<script type="module">
+import { auth } from "./firebase.js";
+import { signInWithEmailAndPassword } from
+"https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+window.login = function () {
+  signInWithEmailAndPassword(auth, email.value, password.value)
+    .then(() => window.location = "admin.html")
+    .catch(err => alert(err.message));
+}
+</script>
+
+</body>
+</html>
